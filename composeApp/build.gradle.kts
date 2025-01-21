@@ -1,4 +1,4 @@
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -7,6 +7,9 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.jetbrains.kotlin.serialization)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.room)
 }
 
 kotlin {
@@ -27,12 +30,22 @@ kotlin {
             isStatic = true
         }
     }
+
+    room {
+        schemaDirectory("$projectDir/schemas")
+    }
     
     sourceSets {
-        
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
+
+            //Dependency Injection
+            implementation(libs.koin.android)
+            implementation(libs.koin.androidx.compose)
+
+            //Network Calls
+            implementation(libs.ktor.client.okhttp)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -43,6 +56,33 @@ kotlin {
             implementation(compose.components.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.androidx.lifecycle.runtime.compose)
+
+            //Authentication
+            implementation(libs.kmp.auth)
+            implementation(libs.kmp.firebase.auth)
+            implementation(libs.kmp.auth.ui.helper)
+
+            //Navigation
+            implementation(libs.jetbrains.compose.navigation)
+            implementation(libs.kotlinx.serialization.json)
+
+            //Network Calls
+            implementation(libs.bundles.ktor)
+
+            //Image Loading
+            implementation(libs.bundles.coil)
+
+            //Dependency Injection
+            implementation(libs.koin.compose)
+            implementation(libs.koin.compose.viewmodel)
+            api(libs.koin.core)
+
+            //Offline Database
+            implementation(libs.androidx.room.runtime)
+            implementation(libs.sqlite.bundled)
+        }
+        dependencies {
+            ksp(libs.androidx.room.compiler)
         }
     }
 }

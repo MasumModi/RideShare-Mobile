@@ -1,38 +1,81 @@
 package org.rideshare.app
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.Button
 import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import org.jetbrains.compose.resources.painterResource
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.mmk.kmpauth.google.GoogleAuthCredentials
+import com.mmk.kmpauth.google.GoogleAuthProvider
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
-import org.rideshare.Greeting
-
+import org.koin.compose.viewmodel.koinViewModel
+import org.rideshare.authentication.presentation.SignInScreenRoot
+import org.rideshare.authentication.presentation.SignInViewModel
+import org.rideshare.ride.presentation.RideHomeScreen
 import rideshare_mobile.composeapp.generated.resources.Res
-import rideshare_mobile.composeapp.generated.resources.compose_multiplatform
+import rideshare_mobile.composeapp.generated.resources.web_client_id
 
 @Composable
 @Preview
 fun App() {
+
     MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
-            }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
+
+        var authReady by remember { mutableStateOf(false) }
+        val webClientId = stringResource(Res.string.web_client_id)
+
+        LaunchedEffect(Unit) {
+            GoogleAuthProvider.create(
+                credentials = GoogleAuthCredentials(
+                    serverId = webClientId
+                )
+            )
+            authReady = true
+        }
+
+        val navController = rememberNavController()
+
+        NavHost(
+            navController = navController,
+            startDestination = Route.SignInScreen
+        ) {
+            composable<Route.SignInScreen> {
+                val viewModel = koinViewModel<SignInViewModel>()
+
+                //Check whether user is already logged in
+                /*LaunchedEffect(Unit) {
+
+                }*/
+
+                LaunchedEffect(authReady) {
+                    if (authReady) {
+                        viewModel.authClientReady()
+                    }
                 }
+
+                SignInScreenRoot(
+                    viewModel = viewModel,
+                    onSignInResult = { userData ->
+                        println("Username: ${userData.username}")
+                        userData.username?.let {
+                            navController.navigate(Route.RideHomeScreen(it))
+                            viewModel.resetState()
+                        }
+                    }
+                )
+            }
+            composable<Route.RideHomeScreen> { entry ->
+                val arguments = entry.toRoute<Route.RideHomeScreen>()
+                RideHomeScreen(username = arguments.username)
             }
         }
+
     }
 }
