@@ -7,5 +7,5 @@ sealed interface Route {
     data object SignInScreen: Route
 
     @Serializable
-    data class RideHomeScreen(val username: String): Route
+    data object RideHomeScreen: Route
 }

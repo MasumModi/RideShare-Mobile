@@ -10,7 +10,6 @@ import androidx.compose.runtime.setValue
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
 import com.mmk.kmpauth.google.GoogleAuthCredentials
 import com.mmk.kmpauth.google.GoogleAuthProvider
 import org.jetbrains.compose.resources.stringResource
@@ -62,18 +61,14 @@ fun App() {
 
                 SignInScreenRoot(
                     viewModel = viewModel,
-                    onSignInResult = { userData ->
-                        println("Username: ${userData.username}")
-                        userData.username?.let {
-                            navController.navigate(Route.RideHomeScreen(it))
-                            viewModel.resetState()
-                        }
+                    onSignInSuccess = {
+                        navController.navigate(Route.RideHomeScreen)
+                        viewModel.resetState()
                     }
                 )
             }
-            composable<Route.RideHomeScreen> { entry ->
-                val arguments = entry.toRoute<Route.RideHomeScreen>()
-                RideHomeScreen(username = arguments.username)
+            composable<Route.RideHomeScreen> {
+                RideHomeScreen()
             }
         }
 

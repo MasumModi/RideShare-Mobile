@@ -1,9 +1,16 @@
 package org.rideshare.authentication.presentation
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material.MaterialTheme
+import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -15,7 +22,7 @@ import org.rideshare.authentication.domain.UserData
 @Composable
 fun SignInScreenRoot(
     viewModel: SignInViewModel,
-    onSignInResult: (userData: UserData) -> Unit
+    onSignInSuccess: () -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -23,15 +30,17 @@ fun SignInScreenRoot(
         state = state,
         onSignInResult = { googleUser ->
             googleUser?.let {
-                onSignInResult(
+                viewModel.onSignInSuccessful(
                     UserData(
-                        userId = googleUser.idToken,
-                        username = googleUser.displayName,
-                        profilePictureUrl = googleUser.profilePicUrl,
-                        tokenId = googleUser.accessToken
+                        googleUserId = googleUser.idToken,
+                        googleUsername = googleUser.displayName,
+                        googleProfilePhotoUrl = googleUser.profilePicUrl,
+                        googleAccessToken = googleUser.accessToken,
+                        apiUserId = "",
+                        apiAccessToken = ""
                     )
                 )
-                viewModel.onSignInSuccessful()
+                onSignInSuccess()
             }
         }
     )
@@ -42,11 +51,18 @@ fun SignInScreen(
     state: SignInState,
     onSignInResult: (googleUser: GoogleUser?) -> Unit
 ) {
-    if (state.isAuthClientReady) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
+
+    var googleSignInReady by remember { mutableStateOf(false) }
+
+    LaunchedEffect(state.isAuthClientReady) {
+        googleSignInReady = state.isAuthClientReady
+    }
+
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        if (googleSignInReady) {
             GoogleButtonUiContainer(
                 onGoogleSignInResult = { googleUser ->
                     onSignInResult(googleUser)
@@ -55,6 +71,17 @@ fun SignInScreen(
                 GoogleSignInButton {
                     this.onClick()
                 }
+            }
+        } else {
+            Column {
+                Text(
+                    text = "Google Sign-In is not available.",
+                    style = MaterialTheme.typography.h3
+                )
+                Text(
+                    text = "Please try again...",
+                    style = MaterialTheme.typography.h4
+                )
             }
         }
     }

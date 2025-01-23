@@ -1,8 +1,10 @@
 package org.rideshare.authentication.domain
 
 data class UserData(
-    val tokenId: String?,
-    val userId: String,
-    val username: String?,
-    val profilePictureUrl: String?
+    val googleUserId: String,
+    val googleUsername: String?,
+    val googleProfilePhotoUrl: String?,
+    val googleAccessToken: String?,
+    val apiUserId: String,
+    val apiAccessToken: String
 )

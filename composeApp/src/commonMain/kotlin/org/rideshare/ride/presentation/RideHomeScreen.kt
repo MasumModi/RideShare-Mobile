@@ -10,18 +10,15 @@ import androidx.compose.ui.Modifier
 
 @Composable
 fun RideHomeScreen (
-    username: String,
     modifier: Modifier = Modifier,
 ) {
     Box(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        if (username.isNotBlank()) {
-            Text(
-                text = "Hello $username",
-                style = MaterialTheme.typography.h3
-            )
-        }
+        Text(
+            text = "Hello Masum",
+            style = MaterialTheme.typography.h3
+        )
     }
 }

@@ -10,7 +10,7 @@ interface AuthenticationDao {
     @Upsert
     suspend fun upsert(user: UserEntity)
 
-    @Query("SELECT * FROM UserEntity ORDER BY userId DESC LIMIT 1")
+    @Query("SELECT * FROM UserEntity ORDER BY googleUserId DESC LIMIT 1")
     suspend fun getUser(): UserEntity?
 
     @Query("DELETE FROM UserEntity")

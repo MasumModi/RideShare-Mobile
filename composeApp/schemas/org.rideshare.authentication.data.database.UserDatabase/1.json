@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "6c93be3ffbb4806dfeaa1b9dccb33f9e",
+    "entities": [
+      {
+        "tableName": "UserEntity",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`googleUserId` TEXT NOT NULL, `googleUsername` TEXT, `googleProfilePhotoUrl` TEXT, `googleAccessToken` TEXT, `apiUserId` TEXT NOT NULL, `apiAccessToken` TEXT NOT NULL, PRIMARY KEY(`googleUserId`))",
+        "fields": [
+          {
+            "fieldPath": "googleUserId",
+            "columnName": "googleUserId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "googleUsername",
+            "columnName": "googleUsername",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "googleProfilePhotoUrl",
+            "columnName": "googleProfilePhotoUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "googleAccessToken",
+            "columnName": "googleAccessToken",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "apiUserId",
+            "columnName": "apiUserId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "apiAccessToken",
+            "columnName": "apiAccessToken",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "googleUserId"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6c93be3ffbb4806dfeaa1b9dccb33f9e')"
+    ]
+  }
+}
