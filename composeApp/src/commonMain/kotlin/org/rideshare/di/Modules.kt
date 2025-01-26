@@ -8,20 +8,28 @@ import org.koin.dsl.bind
 import org.koin.dsl.module
 import org.rideshare.authentication.data.database.DatabaseFactory
 import org.rideshare.authentication.data.database.UserDatabase
-import org.rideshare.authentication.data.repository.AuthenticationRepository
+import org.rideshare.authentication.data.network.KtorRemoteUserDataSource
+import org.rideshare.authentication.data.network.RemoteUserDataSource
+import org.rideshare.authentication.data.repository.DefaultUserRepository
 import org.rideshare.authentication.domain.UserRepository
 import org.rideshare.authentication.presentation.SignInViewModel
+import org.rideshare.core.data.HttpClientFactory
+import org.rideshare.ride.presentation.HomeViewModel
 
 expect val platformModule: Module
 
 val sharedModule = module {
 
-    singleOf(::AuthenticationRepository).bind<UserRepository>()
+    single {
+        HttpClientFactory.create(get())
+    }
 
-    viewModelOf(::SignInViewModel)
+    singleOf(::KtorRemoteUserDataSource).bind<RemoteUserDataSource>()
+    singleOf(::DefaultUserRepository).bind<UserRepository>()
 
     single {
-        get<DatabaseFactory>().create()
+        get<DatabaseFactory>()
+            .create()
             .setDriver(BundledSQLiteDriver())
             .build()
     }
@@ -29,4 +37,7 @@ val sharedModule = module {
     single {
         get<UserDatabase>().authenticationDao
     }
+
+    viewModelOf(::SignInViewModel)
+    viewModelOf(::HomeViewModel)
 }

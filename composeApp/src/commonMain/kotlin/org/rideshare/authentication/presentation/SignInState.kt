@@ -1,7 +1,13 @@
 package org.rideshare.authentication.presentation
 
+import org.rideshare.authentication.domain.UserData
+import org.rideshare.core.presentation.UiText
+
 data class SignInState(
     val isAuthClientReady: Boolean = false,
-    val isSignInSuccessful: Boolean = false,
-    val signInError: String? = null
+    val isSignInComplete: Boolean = false,
+
+    val isLoading: Boolean = true,
+    val userData: UserData? = null,
+    val errorMessage: UiText? = null
 )

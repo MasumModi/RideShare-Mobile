@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
     <string name="web_client_id">634957889099-dg6bfraq1kujddo7h3iog1vc9soi43sr.apps.googleusercontent.com</string>
+    <string name="server_error">Server Error</string>
+    <string name="no_internet_error">No Internet</string>
+    <string name="request_timeout_error">Request Timeout</string>
+    <string name="too_many_requests_error">Too Many Requests</string>">
+    <string name="serialization_error">Serialization Error</string>">
+    <string name="disk_full_error">Disk Full</string>">
+    <string name="unknown_local_error">Unknown Local Error</string>">
+    <string name="unknown_remote_error">Unknown Remote Error</string>">
 </resources>

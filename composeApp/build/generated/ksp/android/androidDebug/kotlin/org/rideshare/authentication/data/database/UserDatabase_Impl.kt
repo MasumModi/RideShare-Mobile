@@ -31,17 +31,16 @@ public class UserDatabase_Impl : UserDatabase() {
     AuthenticationDao_Impl(this)
   }
 
-
   public override val authenticationDao: AuthenticationDao
     get() = _authenticationDao.value
 
   protected override fun createOpenDelegate(): RoomOpenDelegate {
     val _openDelegate: RoomOpenDelegate = object : RoomOpenDelegate(1,
-        "6c93be3ffbb4806dfeaa1b9dccb33f9e", "24a38b47a6b7771e8d1afdcbdda5b943") {
+        "b131c7b438f702911a755e44988829ee", "2b8a11b63035e717936263c077a51ff9") {
       public override fun createAllTables(connection: SQLiteConnection) {
-        connection.execSQL("CREATE TABLE IF NOT EXISTS `UserEntity` (`googleUserId` TEXT NOT NULL, `googleUsername` TEXT, `googleProfilePhotoUrl` TEXT, `googleAccessToken` TEXT, `apiUserId` TEXT NOT NULL, `apiAccessToken` TEXT NOT NULL, PRIMARY KEY(`googleUserId`))")
+        connection.execSQL("CREATE TABLE IF NOT EXISTS `UserEntity` (`googleUserId` TEXT NOT NULL, `googleUsername` TEXT, `googleProfilePhotoUrl` TEXT, `apiUserId` TEXT NOT NULL, `apiAccessToken` TEXT NOT NULL, PRIMARY KEY(`googleUserId`))")
         connection.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
-        connection.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6c93be3ffbb4806dfeaa1b9dccb33f9e')")
+        connection.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'b131c7b438f702911a755e44988829ee')")
       }
 
       public override fun dropAllTables(connection: SQLiteConnection) {
@@ -71,8 +70,6 @@ public class UserDatabase_Impl : UserDatabase() {
             0, null, TableInfo.CREATED_FROM_ENTITY))
         _columnsUserEntity.put("googleProfilePhotoUrl", TableInfo.Column("googleProfilePhotoUrl",
             "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY))
-        _columnsUserEntity.put("googleAccessToken", TableInfo.Column("googleAccessToken", "TEXT",
-            false, 0, null, TableInfo.CREATED_FROM_ENTITY))
         _columnsUserEntity.put("apiUserId", TableInfo.Column("apiUserId", "TEXT", true, 0, null,
             TableInfo.CREATED_FROM_ENTITY))
         _columnsUserEntity.put("apiAccessToken", TableInfo.Column("apiAccessToken", "TEXT", true, 0,

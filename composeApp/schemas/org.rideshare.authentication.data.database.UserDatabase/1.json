@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "6c93be3ffbb4806dfeaa1b9dccb33f9e",
+    "identityHash": "b131c7b438f702911a755e44988829ee",
     "entities": [
       {
         "tableName": "UserEntity",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`googleUserId` TEXT NOT NULL, `googleUsername` TEXT, `googleProfilePhotoUrl` TEXT, `googleAccessToken` TEXT, `apiUserId` TEXT NOT NULL, `apiAccessToken` TEXT NOT NULL, PRIMARY KEY(`googleUserId`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`googleUserId` TEXT NOT NULL, `googleUsername` TEXT, `googleProfilePhotoUrl` TEXT, `apiUserId` TEXT NOT NULL, `apiAccessToken` TEXT NOT NULL, PRIMARY KEY(`googleUserId`))",
         "fields": [
           {
             "fieldPath": "googleUserId",
@@ -22,11 +22,6 @@
           {
             "fieldPath": "googleProfilePhotoUrl",
             "columnName": "googleProfilePhotoUrl",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "googleAccessToken",
-            "columnName": "googleAccessToken",
             "affinity": "TEXT"
           },
           {
@@ -52,7 +47,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6c93be3ffbb4806dfeaa1b9dccb33f9e')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'b131c7b438f702911a755e44988829ee')"
     ]
   }
 }

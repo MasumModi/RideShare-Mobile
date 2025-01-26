@@ -81,6 +81,9 @@ kotlin {
             implementation(libs.androidx.room.runtime)
             implementation(libs.sqlite.bundled)
         }
+        nativeMain.dependencies {
+            implementation(libs.ktor.client.darwin)
+        }
         dependencies {
             ksp(libs.androidx.room.compiler)
         }

@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -17,6 +18,7 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 import org.rideshare.authentication.presentation.SignInScreenRoot
 import org.rideshare.authentication.presentation.SignInViewModel
+import org.rideshare.ride.presentation.HomeViewModel
 import org.rideshare.ride.presentation.RideHomeScreen
 import rideshare_mobile.composeapp.generated.resources.Res
 import rideshare_mobile.composeapp.generated.resources.web_client_id
@@ -47,30 +49,39 @@ fun App() {
         ) {
             composable<Route.SignInScreen> {
                 val viewModel = koinViewModel<SignInViewModel>()
+                val state by viewModel.state.collectAsStateWithLifecycle()
 
-                //Check whether user is already logged in
-                /*LaunchedEffect(Unit) {
-
-                }*/
-
+                //Checks if Google Auth is ready
                 LaunchedEffect(authReady) {
                     if (authReady) {
                         viewModel.authClientReady()
                     }
                 }
 
-                SignInScreenRoot(
-                    viewModel = viewModel,
-                    onSignInSuccess = {
-                        navController.navigate(Route.RideHomeScreen)
+                //Navigate to Home Screen if user is successfully signed in
+                LaunchedEffect(state.userData) {
+                    if (state.userData != null) {
+                        navController.navigate(Route.RideHomeScreen) {
+                            popUpTo(Route.SignInScreen) {
+                                inclusive = true
+                            }
+                        }
                         viewModel.resetState()
                     }
+                }
+
+                SignInScreenRoot(
+                    viewModel = viewModel
                 )
             }
+
             composable<Route.RideHomeScreen> {
-                RideHomeScreen()
+                val viewModel = koinViewModel<HomeViewModel>()
+
+                RideHomeScreen(
+                    viewModel = viewModel
+                )
             }
         }
-
     }
 }

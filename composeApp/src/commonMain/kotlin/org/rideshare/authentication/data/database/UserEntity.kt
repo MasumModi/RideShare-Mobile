@@ -8,7 +8,6 @@ data class UserEntity(
     @PrimaryKey(autoGenerate = false) val googleUserId: String,
     val googleUsername: String?,
     val googleProfilePhotoUrl: String?,
-    val googleAccessToken: String?,
     val apiUserId: String,
     val apiAccessToken: String
 )

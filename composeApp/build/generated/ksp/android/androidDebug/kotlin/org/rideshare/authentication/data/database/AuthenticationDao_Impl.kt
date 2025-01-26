@@ -28,7 +28,7 @@ public class AuthenticationDao_Impl(
     this.__upsertAdapterOfUserEntity = EntityUpsertAdapter<UserEntity>(object :
         EntityInsertAdapter<UserEntity>() {
       protected override fun createQuery(): String =
-          "INSERT INTO `UserEntity` (`googleUserId`,`googleUsername`,`googleProfilePhotoUrl`,`googleAccessToken`,`apiUserId`,`apiAccessToken`) VALUES (?,?,?,?,?,?)"
+          "INSERT INTO `UserEntity` (`googleUserId`,`googleUsername`,`googleProfilePhotoUrl`,`apiUserId`,`apiAccessToken`) VALUES (?,?,?,?,?)"
 
       protected override fun bind(statement: SQLiteStatement, entity: UserEntity) {
         statement.bindText(1, entity.googleUserId)
@@ -44,18 +44,12 @@ public class AuthenticationDao_Impl(
         } else {
           statement.bindText(3, _tmpGoogleProfilePhotoUrl)
         }
-        val _tmpGoogleAccessToken: String? = entity.googleAccessToken
-        if (_tmpGoogleAccessToken == null) {
-          statement.bindNull(4)
-        } else {
-          statement.bindText(4, _tmpGoogleAccessToken)
-        }
-        statement.bindText(5, entity.apiUserId)
-        statement.bindText(6, entity.apiAccessToken)
+        statement.bindText(4, entity.apiUserId)
+        statement.bindText(5, entity.apiAccessToken)
       }
     }, object : EntityDeleteOrUpdateAdapter<UserEntity>() {
       protected override fun createQuery(): String =
-          "UPDATE `UserEntity` SET `googleUserId` = ?,`googleUsername` = ?,`googleProfilePhotoUrl` = ?,`googleAccessToken` = ?,`apiUserId` = ?,`apiAccessToken` = ? WHERE `googleUserId` = ?"
+          "UPDATE `UserEntity` SET `googleUserId` = ?,`googleUsername` = ?,`googleProfilePhotoUrl` = ?,`apiUserId` = ?,`apiAccessToken` = ? WHERE `googleUserId` = ?"
 
       protected override fun bind(statement: SQLiteStatement, entity: UserEntity) {
         statement.bindText(1, entity.googleUserId)
@@ -71,15 +65,9 @@ public class AuthenticationDao_Impl(
         } else {
           statement.bindText(3, _tmpGoogleProfilePhotoUrl)
         }
-        val _tmpGoogleAccessToken: String? = entity.googleAccessToken
-        if (_tmpGoogleAccessToken == null) {
-          statement.bindNull(4)
-        } else {
-          statement.bindText(4, _tmpGoogleAccessToken)
-        }
-        statement.bindText(5, entity.apiUserId)
-        statement.bindText(6, entity.apiAccessToken)
-        statement.bindText(7, entity.googleUserId)
+        statement.bindText(4, entity.apiUserId)
+        statement.bindText(5, entity.apiAccessToken)
+        statement.bindText(6, entity.googleUserId)
       }
     })
   }
@@ -98,7 +86,6 @@ public class AuthenticationDao_Impl(
         val _cursorIndexOfGoogleUsername: Int = getColumnIndexOrThrow(_stmt, "googleUsername")
         val _cursorIndexOfGoogleProfilePhotoUrl: Int = getColumnIndexOrThrow(_stmt,
             "googleProfilePhotoUrl")
-        val _cursorIndexOfGoogleAccessToken: Int = getColumnIndexOrThrow(_stmt, "googleAccessToken")
         val _cursorIndexOfApiUserId: Int = getColumnIndexOrThrow(_stmt, "apiUserId")
         val _cursorIndexOfApiAccessToken: Int = getColumnIndexOrThrow(_stmt, "apiAccessToken")
         val _result: UserEntity?
@@ -117,18 +104,12 @@ public class AuthenticationDao_Impl(
           } else {
             _tmpGoogleProfilePhotoUrl = _stmt.getText(_cursorIndexOfGoogleProfilePhotoUrl)
           }
-          val _tmpGoogleAccessToken: String?
-          if (_stmt.isNull(_cursorIndexOfGoogleAccessToken)) {
-            _tmpGoogleAccessToken = null
-          } else {
-            _tmpGoogleAccessToken = _stmt.getText(_cursorIndexOfGoogleAccessToken)
-          }
           val _tmpApiUserId: String
           _tmpApiUserId = _stmt.getText(_cursorIndexOfApiUserId)
           val _tmpApiAccessToken: String
           _tmpApiAccessToken = _stmt.getText(_cursorIndexOfApiAccessToken)
           _result =
-              UserEntity(_tmpGoogleUserId,_tmpGoogleUsername,_tmpGoogleProfilePhotoUrl,_tmpGoogleAccessToken,_tmpApiUserId,_tmpApiAccessToken)
+              UserEntity(_tmpGoogleUserId,_tmpGoogleUsername,_tmpGoogleProfilePhotoUrl,_tmpApiUserId,_tmpApiAccessToken)
         } else {
           _result = null
         }
