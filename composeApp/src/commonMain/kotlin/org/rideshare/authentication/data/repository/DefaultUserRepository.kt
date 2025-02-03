@@ -25,7 +25,7 @@ class DefaultUserRepository(
         return remoteUserDataSource
             .registerUser(userRequestBody)
             .map { dto ->
-                dto.data.toUserData()
+                dto.data.user.toUserData()
             }
     }
 

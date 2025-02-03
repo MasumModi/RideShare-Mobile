@@ -8,6 +8,7 @@ import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.plugins.logging.SIMPLE
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
@@ -29,11 +30,7 @@ object HttpClientFactory {
                 socketTimeoutMillis = 15000L
             }
             install(Logging){
-                logger = object : Logger {
-                    override fun log(message: String) {
-                        println("Logging: $message")
-                    }
-                }
+                logger = Logger.SIMPLE
                 level = LogLevel.ALL
             }
             defaultRequest {

@@ -1,4 +1,4 @@
-rootProject.name = "RideShare-Mobile"
+rootProject.name = "RideShare"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {

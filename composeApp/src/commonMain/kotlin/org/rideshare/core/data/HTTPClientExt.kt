@@ -23,6 +23,7 @@ suspend inline fun <reified T> safeCall(
         return Error(DataError.Remote.NO_INTERNET)
     } catch (e: Exception) {
         coroutineContext.ensureActive()
+        println("Safe call exception: ${e.message}")
         return Error(DataError.Remote.UNKNOWN)
     }
     return responseToResult(response)

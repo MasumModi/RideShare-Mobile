@@ -1,15 +1,15 @@
 package org.rideshare.core.presentation
 
 import org.rideshare.core.domain.DataError
-import rideshare_mobile.composeapp.generated.resources.Res
-import rideshare_mobile.composeapp.generated.resources.disk_full_error
-import rideshare_mobile.composeapp.generated.resources.no_internet_error
-import rideshare_mobile.composeapp.generated.resources.request_timeout_error
-import rideshare_mobile.composeapp.generated.resources.serialization_error
-import rideshare_mobile.composeapp.generated.resources.server_error
-import rideshare_mobile.composeapp.generated.resources.too_many_requests_error
-import rideshare_mobile.composeapp.generated.resources.unknown_local_error
-import rideshare_mobile.composeapp.generated.resources.unknown_remote_error
+import rideshare.composeapp.generated.resources.Res
+import rideshare.composeapp.generated.resources.disk_full_error
+import rideshare.composeapp.generated.resources.no_internet_error
+import rideshare.composeapp.generated.resources.request_timeout_error
+import rideshare.composeapp.generated.resources.serialization_error
+import rideshare.composeapp.generated.resources.server_error
+import rideshare.composeapp.generated.resources.too_many_requests_error
+import rideshare.composeapp.generated.resources.unknown_local_error
+import rideshare.composeapp.generated.resources.unknown_remote_error
 
 fun DataError.toUiText(): UiText {
     val stringRes = when(this) {

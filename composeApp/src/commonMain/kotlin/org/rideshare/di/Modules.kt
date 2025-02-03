@@ -12,9 +12,9 @@ import org.rideshare.authentication.data.network.KtorRemoteUserDataSource
 import org.rideshare.authentication.data.network.RemoteUserDataSource
 import org.rideshare.authentication.data.repository.DefaultUserRepository
 import org.rideshare.authentication.domain.UserRepository
-import org.rideshare.authentication.presentation.SignInViewModel
+import org.rideshare.authentication.presentation.sign_in_screen.SignInViewModel
 import org.rideshare.core.data.HttpClientFactory
-import org.rideshare.ride.presentation.HomeViewModel
+import org.rideshare.ride.presentation.home_screen.HomeViewModel
 
 expect val platformModule: Module
 
