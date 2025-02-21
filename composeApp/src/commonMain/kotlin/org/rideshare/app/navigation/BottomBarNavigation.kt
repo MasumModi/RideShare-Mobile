@@ -6,7 +6,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import org.rideshare.chat.presentation.chats_screen.ChatsScreen
-import org.rideshare.ride.presentation.home_screen.BottomNavigationItem
 import org.rideshare.ride.presentation.home_screen.HomeScreenState
 import org.rideshare.ride.presentation.my_rides_screen.MyRidesScreen
 import org.rideshare.ride.presentation.rides_listing_screen.RidesHomeScreen
@@ -20,6 +19,7 @@ fun BottomNavGraph(
     NavHost(
         navController = navController,
         startDestination = Route.RideListingRoute,
+        modifier = modifier
     ) {
         composable<Route.RideListingRoute> {
             RidesHomeScreen(
@@ -29,10 +29,10 @@ fun BottomNavGraph(
             }
         }
         composable<Route.MyRidesRoute> {
-            MyRidesScreen(BottomNavigationItem.MyRides.title)
+            MyRidesScreen("My Rides")
         }
         composable<Route.ChatsRoute> {
-            ChatsScreen(BottomNavigationItem.Chat.title)
+            ChatsScreen("Chats")
         }
     }
 }

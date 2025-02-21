@@ -24,4 +24,8 @@ sealed interface Route {
 
     @Serializable
     data object ChatsRoute: Route
+
+    @Serializable
+    data object PostRideRoute: Route
+
 }

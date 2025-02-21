@@ -1,11 +1,13 @@
 package org.rideshare.app.navigation
 
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -21,6 +23,7 @@ import org.rideshare.authentication.presentation.sign_in_screen.SignInScreenRoot
 import org.rideshare.authentication.presentation.sign_in_screen.SignInViewModel
 import org.rideshare.ride.presentation.home_screen.HomeScreenRoot
 import org.rideshare.ride.presentation.home_screen.HomeViewModel
+import org.rideshare.ride.presentation.ride_post_screen.RidePostScreen
 import rideshare.composeapp.generated.resources.Res
 import rideshare.composeapp.generated.resources.web_client_id
 
@@ -52,7 +55,8 @@ fun AppNavigation() {
     NavHost(
         navController = navController,
         //startDestination = if (alreadyLoggedIn) Route.HomeScreen else Route.SignInScreen
-        startDestination = Route.HomeGraph
+        startDestination = Route.HomeGraph,
+        modifier = Modifier.statusBarsPadding()
     ) {
 
         navigation<Route.AuthGraph>(
@@ -95,7 +99,12 @@ fun AppNavigation() {
 
                 HomeScreenRoot(
                     viewModel = viewModel
-                )
+                ) {
+                    navController.navigate(Route.PostRideRoute)
+                }
+            }
+            composable<Route.PostRideRoute> {
+                RidePostScreen()
             }
         }
 

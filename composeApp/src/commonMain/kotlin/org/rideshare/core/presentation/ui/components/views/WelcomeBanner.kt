@@ -1,4 +1,4 @@
-package org.rideshare.ride.presentation.components
+package org.rideshare.core.presentation.ui.components.views
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
@@ -21,14 +21,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.rememberAsyncImagePainter
 import org.jetbrains.compose.resources.painterResource
 import org.rideshare.authentication.domain.UserData
 import rideshare.composeapp.generated.resources.Res
-import rideshare.composeapp.generated.resources.compose_multiplatform
+import rideshare.composeapp.generated.resources.person
 
 @Composable
 fun WelcomeBanner(
@@ -64,7 +63,7 @@ fun WelcomeBanner(
             )
             Image(
                 painter = if (imageLoadResult?.isSuccess == true) painter
-                else painterResource(Res.drawable.compose_multiplatform),
+                else painterResource(Res.drawable.person),
                 contentDescription = user.googleUsername,
                 contentScale = if (imageLoadResult?.isSuccess == true) ContentScale.Crop
                 else ContentScale.Fit,
@@ -75,9 +74,7 @@ fun WelcomeBanner(
             )
             Text(
                 text = "Welcome, ${user.googleUsername}",
-                style = MaterialTheme.typography.headlineSmall.copy(
-                    fontWeight = FontWeight.Bold
-                ),
+                style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.padding(start = 16.dp),
                 overflow = TextOverflow.Ellipsis
             )
