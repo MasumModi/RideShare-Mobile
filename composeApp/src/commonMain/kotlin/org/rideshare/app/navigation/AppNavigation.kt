@@ -23,7 +23,8 @@ import org.rideshare.authentication.presentation.sign_in_screen.SignInScreenRoot
 import org.rideshare.authentication.presentation.sign_in_screen.SignInViewModel
 import org.rideshare.ride.presentation.home_screen.HomeScreenRoot
 import org.rideshare.ride.presentation.home_screen.HomeViewModel
-import org.rideshare.ride.presentation.ride_post_screen.RidePostScreen
+import org.rideshare.ride.presentation.ride_post_screen.RidePostScreenRoot
+import org.rideshare.ride.presentation.ride_post_screen.RidePostViewModel
 import rideshare.composeapp.generated.resources.Res
 import rideshare.composeapp.generated.resources.web_client_id
 
@@ -104,7 +105,11 @@ fun AppNavigation() {
                 }
             }
             composable<Route.PostRideRoute> {
-                RidePostScreen()
+                RidePostScreenRoot(
+                    viewModel = koinViewModel<RidePostViewModel>()
+                ) {
+                    navController.popBackStack()
+                }
             }
         }
 

@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.rideshare.authentication.domain.UserRepository
 
+// Presentation -> Domain <- Data
 class HomeViewModel(
     private val userRepository: UserRepository
 ) : ViewModel() {

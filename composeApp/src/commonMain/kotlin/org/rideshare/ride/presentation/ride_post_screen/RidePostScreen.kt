@@ -13,29 +13,21 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.painterResource
+import org.koin.compose.viewmodel.koinViewModel
+import org.rideshare.core.presentation.ui.components.appbar.TopAppBar
 import org.rideshare.core.presentation.ui.components.input.InputField
 import org.rideshare.core.presentation.ui.components.selector.CheckboxWithText
 import org.rideshare.core.presentation.ui.theme.Black20
@@ -47,10 +39,32 @@ import rideshare.composeapp.generated.resources.Res
 import rideshare.composeapp.generated.resources.calendar
 import rideshare.composeapp.generated.resources.location
 
-@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun RidePostScreenRoot(
+    viewModel: RidePostViewModel = koinViewModel(),
+    onBackClick: () -> Unit
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    RidePostScreen(
+        state = state,
+        onAction = { action ->
+            when (action) {
+                is RidePostAction.OnBackClick -> {
+                    onBackClick()
+                }
+                else -> {
+                    viewModel.onAction(action)
+                }
+            }
+        }
+    )
+}
+
 @Composable
 fun RidePostScreen(
-    modifier: Modifier = Modifier
+    state: RidePostState,
+    onAction: (RidePostAction) -> Unit,
 ) {
     val colorScheme = MaterialTheme.colorScheme
     Box(
@@ -66,32 +80,15 @@ fun RidePostScreen(
             )
         }
         Scaffold (
+            containerColor = Color.Transparent,
             topBar = {
-                CenterAlignedTopAppBar(
-                    colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                        containerColor = Color.Transparent,
-                        titleContentColor = MaterialTheme.colorScheme.onBackground,
-                    ),
-                    title = {
-                        Text(
-                            "Post Ride",
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    },
-                    navigationIcon = {
-                        IconButton(onClick = {
-
-                        }) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Localized description"
-                            )
-                        }
+                TopAppBar(
+                    title = "Post Ride",
+                    onBack = {
+                        onAction(RidePostAction.OnBackClick)
                     }
                 )
             },
-            containerColor = Color.Transparent,
             bottomBar = {
                 Button(
                     modifier = Modifier
@@ -100,7 +97,7 @@ fun RidePostScreen(
                         .height(Sizing.Size48),
                     shape = RoundedCornerShape(Radius.Radius12),
                     onClick = {
-
+                        onAction(RidePostAction.OnRidePostClick)
                     }
                 ) {
                     Text("Publish as a Passenger")
@@ -108,7 +105,9 @@ fun RidePostScreen(
             }
         ) { padding ->
             RidePostContent(
-                modifier = Modifier.padding(padding)
+                modifier = Modifier.padding(padding),
+                state = state,
+                onAction = onAction
             )
         }
     }
@@ -116,15 +115,14 @@ fun RidePostScreen(
 
 @Composable
 private fun RidePostContent(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    state: RidePostState,
+    onAction: (RidePostAction) -> Unit,
 ) {
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(
-                vertical = Spacing.Spacing32,
-                horizontal = Spacing.Spacing16
-            )
+            .padding(Spacing.Spacing16)
             .shadow(
                 elevation = Elevation.Elevation8,
                 shape = RoundedCornerShape(Radius.Radius12),
@@ -133,7 +131,7 @@ private fun RidePostContent(
             )
             .background(
                 MaterialTheme.colorScheme.surface,
-                shape = RoundedCornerShape(Radius.Radius12)
+                shape = RoundedCornerShape(Radius.Radius16)
             )
     ) {
         Column(
@@ -141,26 +139,21 @@ private fun RidePostContent(
                 .verticalScroll(rememberScrollState())
                 .padding(Spacing.Spacing16)
         ) {
-            var isDriver by remember { mutableStateOf(false) }
-            var pickup by remember { mutableStateOf("") }
-            var dropOff by remember { mutableStateOf("") }
-            var date by remember { mutableStateOf("") }
-            var time by remember { mutableStateOf("") }
-            var isFlexibleTime by remember { mutableStateOf(false) }
-            var bags by remember { mutableStateOf("") }
-            var seatsNeeded by remember { mutableStateOf("") }
-
             CheckboxWithText(
-                checked = isDriver,
-                onCheckedChange = { isDriver = it },
+                checked = state.isDriver,
+                onCheckedChange = {
+                    onAction(RidePostAction.OnIsRiderChanged(it))
+                },
                 text = "I am a Driver"
             )
 
             Spacer(modifier = Modifier.height(Sizing.Size4))
 
             InputField(
-                value = pickup,
-                onValueChange = { pickup = it },
+                value = state.pickupLocation,
+                onValueChange = {
+                    onAction(RidePostAction.OnPickupLocationChanged(it))
+                },
                 label = "Pickup*",
                 icon = painterResource(Res.drawable.location)
             )
@@ -168,8 +161,10 @@ private fun RidePostContent(
             Spacer(modifier = Modifier.height(Sizing.Size12))
 
             InputField(
-                value = dropOff,
-                onValueChange = { dropOff = it },
+                value = state.dropOffLocation,
+                onValueChange = {
+                    onAction(RidePostAction.OnDropOffLocationChanged(it))
+                },
                 label = "Drop off*",
                 icon = painterResource(Res.drawable.location)
             )
@@ -177,8 +172,10 @@ private fun RidePostContent(
             Spacer(modifier = Modifier.height(Sizing.Size12))
 
             InputField(
-                value = date,
-                onValueChange = { date = it },
+                value = state.date,
+                onValueChange = {
+                    onAction(RidePostAction.OnDateChanged(it))
+                },
                 label = "Date*",
                 icon = painterResource(Res.drawable.calendar)
             )
@@ -186,32 +183,40 @@ private fun RidePostContent(
             Spacer(modifier = Modifier.height(Sizing.Size12))
 
             InputField(
-                value = time,
-                onValueChange = { time = it },
+                value = state.time,
+                onValueChange = {
+                    onAction(RidePostAction.OnTimeChanged(it))
+                },
                 label = "Time*"
             )
 
             Spacer(modifier = Modifier.height(Sizing.Size4))
 
             CheckboxWithText(
-                checked = isFlexibleTime,
-                onCheckedChange = { isFlexibleTime = it },
+                checked = state.isFlexibleTime,
+                onCheckedChange = {
+                    onAction(RidePostAction.OnIsFlexibleTimeChanged(it))
+                },
                 text = "Flexible Time"
             )
 
             Spacer(modifier = Modifier.height(Sizing.Size12))
 
             InputField(
-                value = bags,
-                onValueChange = { bags = it },
+                value = state.bags,
+                onValueChange = {
+                    onAction(RidePostAction.OnBagsChanged(it))
+                },
                 label = "Bags*"
             )
 
             Spacer(modifier = Modifier.height(Sizing.Size12))
 
             InputField(
-                value = seatsNeeded,
-                onValueChange = { seatsNeeded = it },
+                value = state.seats,
+                onValueChange = {
+                    onAction(RidePostAction.OnSeatsChanged(it))
+                },
                 label = "Seats Needed*",
                 keyboardOptions = KeyboardOptions(
                     imeAction = ImeAction.Done

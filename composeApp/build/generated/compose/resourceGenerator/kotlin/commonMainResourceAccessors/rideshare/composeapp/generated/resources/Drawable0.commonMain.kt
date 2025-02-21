@@ -9,6 +9,9 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.InternalResourceApi
 
 private object CommonMainDrawable0 {
+  public val back_arrow: DrawableResource by 
+      lazy { init_back_arrow() }
+
   public val calendar: DrawableResource by 
       lazy { init_calendar() }
 
@@ -54,6 +57,7 @@ private object CommonMainDrawable0 {
 
 @InternalResourceApi
 internal fun _collectCommonMainDrawable0Resources(map: MutableMap<String, DrawableResource>) {
+  map.put("back_arrow", CommonMainDrawable0.back_arrow)
   map.put("calendar", CommonMainDrawable0.calendar)
   map.put("chats", CommonMainDrawable0.chats)
   map.put("chats_selected", CommonMainDrawable0.chats_selected)
@@ -69,6 +73,17 @@ internal fun _collectCommonMainDrawable0Resources(map: MutableMap<String, Drawab
   map.put("search", CommonMainDrawable0.search)
   map.put("seat", CommonMainDrawable0.seat)
 }
+
+internal val Res.drawable.back_arrow: DrawableResource
+  get() = CommonMainDrawable0.back_arrow
+
+private fun init_back_arrow(): DrawableResource = org.jetbrains.compose.resources.DrawableResource(
+  "drawable:back_arrow",
+    setOf(
+      org.jetbrains.compose.resources.ResourceItem(setOf(),
+    "composeResources/rideshare.composeapp.generated.resources/drawable/back_arrow.xml", -1, -1),
+    )
+)
 
 internal val Res.drawable.calendar: DrawableResource
   get() = CommonMainDrawable0.calendar

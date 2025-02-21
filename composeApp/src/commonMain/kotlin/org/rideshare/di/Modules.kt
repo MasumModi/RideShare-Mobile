@@ -15,6 +15,7 @@ import org.rideshare.authentication.domain.UserRepository
 import org.rideshare.authentication.presentation.sign_in_screen.SignInViewModel
 import org.rideshare.core.data.HttpClientFactory
 import org.rideshare.ride.presentation.home_screen.HomeViewModel
+import org.rideshare.ride.presentation.ride_post_screen.RidePostViewModel
 
 expect val platformModule: Module
 
@@ -40,4 +41,5 @@ val sharedModule = module {
 
     viewModelOf(::SignInViewModel)
     viewModelOf(::HomeViewModel)
+    viewModelOf(::RidePostViewModel)
 }

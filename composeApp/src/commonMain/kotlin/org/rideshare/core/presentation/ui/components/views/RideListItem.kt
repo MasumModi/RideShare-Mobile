@@ -50,13 +50,13 @@ fun RideListItem(
             )
             .shadow(
                 elevation = Elevation.Elevation8,
-                shape = RoundedCornerShape(Radius.Radius12),
+                shape = RoundedCornerShape(Radius.Radius16),
                 ambientColor = Black20,
                 spotColor = Black20
             )
             .background(
                 MaterialTheme.colorScheme.surface,
-                shape = RoundedCornerShape(Radius.Radius12)
+                shape = RoundedCornerShape(Radius.Radius16)
             ),
         contentAlignment = Alignment.CenterStart
     ) {

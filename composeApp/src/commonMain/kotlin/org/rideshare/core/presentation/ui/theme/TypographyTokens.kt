@@ -68,8 +68,8 @@ fun RideShareTypography() = Typography(
     ),
     titleMedium = TextStyle(
         fontFamily = GetRideShareFontFamily(),
-        fontSize = 16.sp,
-        fontWeight = FontWeight.Medium,
+        fontSize = 20.sp,
+        fontWeight = FontWeight.SemiBold,
         lineHeight = 24.sp
     ),
     titleSmall = TextStyle(

@@ -16,8 +16,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import org.rideshare.authentication.domain.UserData
+import org.rideshare.core.presentation.ui.components.appbar.RideHomeAppBar
 import org.rideshare.core.presentation.ui.components.appbar.TabLayout
-import org.rideshare.core.presentation.ui.components.appbar.TopAppBar
 import org.rideshare.core.presentation.ui.components.views.WelcomeBanner
 import org.rideshare.core.presentation.ui.theme.PrimaryBlue
 import org.rideshare.core.presentation.ui.theme.Radius
@@ -55,7 +55,7 @@ fun RidesHomeScreen(
             )
         )
 
-        TopAppBar(
+        RideHomeAppBar(
             query = searchQuery,
             onQueryChanged = { searchQuery = it },
             onImeSearch = {
