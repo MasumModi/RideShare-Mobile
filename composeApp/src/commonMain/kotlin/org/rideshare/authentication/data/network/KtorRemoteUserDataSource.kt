@@ -4,7 +4,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import org.rideshare.authentication.data.dto.UserRegisterResponseDto
-import org.rideshare.authentication.domain.UserRequestBody
+import org.rideshare.authentication.data.dto.UserRequestBodyDto
 import org.rideshare.core.data.safeCall
 import org.rideshare.core.domain.DataError
 import org.rideshare.core.domain.Result
@@ -16,7 +16,7 @@ class KtorRemoteUserDataSource(
 ): RemoteUserDataSource {
 
     override suspend fun registerUser(
-        userRequestData: UserRequestBody
+        userRequestData: UserRequestBodyDto
     ): Result<UserRegisterResponseDto, DataError.Remote> {
         return safeCall {
             httpClient.post(

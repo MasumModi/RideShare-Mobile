@@ -14,11 +14,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
@@ -132,96 +134,101 @@ private fun RidePostContent(
             .background(
                 MaterialTheme.colorScheme.surface,
                 shape = RoundedCornerShape(Radius.Radius16)
-            )
+            ),
+        contentAlignment = Alignment.Center
     ) {
-        Column(
-            modifier = Modifier
-                .verticalScroll(rememberScrollState())
-                .padding(Spacing.Spacing16)
-        ) {
-            CheckboxWithText(
-                checked = state.isDriver,
-                onCheckedChange = {
-                    onAction(RidePostAction.OnIsRiderChanged(it))
-                },
-                text = "I am a Driver"
-            )
-
-            Spacer(modifier = Modifier.height(Sizing.Size4))
-
-            InputField(
-                value = state.pickupLocation,
-                onValueChange = {
-                    onAction(RidePostAction.OnPickupLocationChanged(it))
-                },
-                label = "Pickup*",
-                icon = painterResource(Res.drawable.location)
-            )
-
-            Spacer(modifier = Modifier.height(Sizing.Size12))
-
-            InputField(
-                value = state.dropOffLocation,
-                onValueChange = {
-                    onAction(RidePostAction.OnDropOffLocationChanged(it))
-                },
-                label = "Drop off*",
-                icon = painterResource(Res.drawable.location)
-            )
-
-            Spacer(modifier = Modifier.height(Sizing.Size12))
-
-            InputField(
-                value = state.date,
-                onValueChange = {
-                    onAction(RidePostAction.OnDateChanged(it))
-                },
-                label = "Date*",
-                icon = painterResource(Res.drawable.calendar)
-            )
-
-            Spacer(modifier = Modifier.height(Sizing.Size12))
-
-            InputField(
-                value = state.time,
-                onValueChange = {
-                    onAction(RidePostAction.OnTimeChanged(it))
-                },
-                label = "Time*"
-            )
-
-            Spacer(modifier = Modifier.height(Sizing.Size4))
-
-            CheckboxWithText(
-                checked = state.isFlexibleTime,
-                onCheckedChange = {
-                    onAction(RidePostAction.OnIsFlexibleTimeChanged(it))
-                },
-                text = "Flexible Time"
-            )
-
-            Spacer(modifier = Modifier.height(Sizing.Size12))
-
-            InputField(
-                value = state.bags,
-                onValueChange = {
-                    onAction(RidePostAction.OnBagsChanged(it))
-                },
-                label = "Bags*"
-            )
-
-            Spacer(modifier = Modifier.height(Sizing.Size12))
-
-            InputField(
-                value = state.seats,
-                onValueChange = {
-                    onAction(RidePostAction.OnSeatsChanged(it))
-                },
-                label = "Seats Needed*",
-                keyboardOptions = KeyboardOptions(
-                    imeAction = ImeAction.Done
+        if (state.isLoading) {
+            CircularProgressIndicator()
+        } else {
+            Column(
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .padding(Spacing.Spacing16)
+            ) {
+                CheckboxWithText(
+                    checked = state.isDriver,
+                    onCheckedChange = {
+                        onAction(RidePostAction.OnIsRiderChanged(it))
+                    },
+                    text = "I am a Driver"
                 )
-            )
+
+                Spacer(modifier = Modifier.height(Sizing.Size4))
+
+                InputField(
+                    value = state.pickupLocation,
+                    onValueChange = {
+                        onAction(RidePostAction.OnPickupLocationChanged(it))
+                    },
+                    label = "Pickup*",
+                    icon = painterResource(Res.drawable.location)
+                )
+
+                Spacer(modifier = Modifier.height(Sizing.Size12))
+
+                InputField(
+                    value = state.dropOffLocation,
+                    onValueChange = {
+                        onAction(RidePostAction.OnDropOffLocationChanged(it))
+                    },
+                    label = "Drop off*",
+                    icon = painterResource(Res.drawable.location)
+                )
+
+                Spacer(modifier = Modifier.height(Sizing.Size12))
+
+                InputField(
+                    value = state.date,
+                    onValueChange = {
+                        onAction(RidePostAction.OnDateChanged(it))
+                    },
+                    label = "Date*",
+                    icon = painterResource(Res.drawable.calendar)
+                )
+
+                Spacer(modifier = Modifier.height(Sizing.Size12))
+
+                InputField(
+                    value = state.time,
+                    onValueChange = {
+                        onAction(RidePostAction.OnTimeChanged(it))
+                    },
+                    label = "Time*"
+                )
+
+                Spacer(modifier = Modifier.height(Sizing.Size4))
+
+                CheckboxWithText(
+                    checked = state.isFlexibleTime,
+                    onCheckedChange = {
+                        onAction(RidePostAction.OnIsFlexibleTimeChanged(it))
+                    },
+                    text = "Flexible Time"
+                )
+
+                Spacer(modifier = Modifier.height(Sizing.Size12))
+
+                InputField(
+                    value = state.bags,
+                    onValueChange = {
+                        onAction(RidePostAction.OnBagsChanged(it))
+                    },
+                    label = "Bags*"
+                )
+
+                Spacer(modifier = Modifier.height(Sizing.Size12))
+
+                InputField(
+                    value = state.seats,
+                    onValueChange = {
+                        onAction(RidePostAction.OnSeatsChanged(it))
+                    },
+                    label = "Seats Needed*",
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Done
+                    )
+                )
+            }
         }
     }
 }

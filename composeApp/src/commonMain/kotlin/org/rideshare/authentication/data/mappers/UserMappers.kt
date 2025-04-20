@@ -3,8 +3,8 @@ package org.rideshare.authentication.data.mappers
 import com.mmk.kmpauth.google.GoogleUser
 import org.rideshare.authentication.data.database.UserEntity
 import org.rideshare.authentication.data.dto.UserDataDto
+import org.rideshare.authentication.data.dto.UserRequestBodyDto
 import org.rideshare.authentication.domain.UserData
-import org.rideshare.authentication.domain.UserRequestBody
 
 fun UserDataDto.toUserData(): UserData {
     return UserData(
@@ -36,8 +36,8 @@ fun UserEntity.toUserData(): UserData {
     )
 }
 
-fun GoogleUser.toUserRequestBody(): UserRequestBody {
-    return UserRequestBody(
+fun GoogleUser.toUserRequestBody(): UserRequestBodyDto {
+    return UserRequestBodyDto(
         googleUserId = idToken,
         googleUsername = displayName,
         googleProfilePhotoUrl = profilePicUrl

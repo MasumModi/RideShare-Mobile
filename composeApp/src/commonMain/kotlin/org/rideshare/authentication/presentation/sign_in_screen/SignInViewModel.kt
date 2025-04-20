@@ -8,9 +8,9 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.rideshare.authentication.data.dto.UserRequestBodyDto
 import org.rideshare.authentication.domain.UserData
 import org.rideshare.authentication.domain.UserRepository
-import org.rideshare.authentication.domain.UserRequestBody
 import org.rideshare.core.domain.onError
 import org.rideshare.core.domain.onSuccess
 import org.rideshare.core.presentation.toUiText
@@ -35,12 +35,12 @@ class SignInViewModel(
     fun onAction(action: SignInAction) {
         when (action) {
             is SignInAction.OnSignInClick -> {
-                registerUser(action.userRequestBody)
+                registerUser(action.userRequestBodyDto)
             }
         }
     }
 
-    private fun registerUser(requestBody: UserRequestBody) {
+    private fun registerUser(requestBody: UserRequestBodyDto) {
         viewModelScope.launch {
             _state.update {
                 it.copy(

@@ -1,12 +1,14 @@
 package org.rideshare.ride.domain
 
-data class RidePost(
+data class RideData(
+    val postId: String,
+    val userId: String,
     val isDriver: Boolean,
+    val isFlexibleTime: Boolean,
     val pickupLocation: String,
     val dropOffLocation: String,
     val date: String,
     val time: String,
-    val isFlexibleTime: Boolean,
-    val bags: String,
-    val seats: String
+    val bags: Int,
+    val seats: Int
 )

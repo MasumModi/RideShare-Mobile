@@ -52,7 +52,7 @@ fun RideShareTypography() = Typography(
         fontFamily = GetRideShareHeadlineFontFamily(),
         fontSize = 28.sp,
         fontWeight = FontWeight.SemiBold,
-        lineHeight = 32.sp
+        lineHeight = 36.sp
     ),
     headlineSmall = TextStyle(
         fontFamily = GetRideShareHeadlineFontFamily(),
@@ -68,8 +68,8 @@ fun RideShareTypography() = Typography(
     ),
     titleMedium = TextStyle(
         fontFamily = GetRideShareFontFamily(),
-        fontSize = 20.sp,
-        fontWeight = FontWeight.SemiBold,
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Medium,
         lineHeight = 24.sp
     ),
     titleSmall = TextStyle(
@@ -99,7 +99,7 @@ fun RideShareTypography() = Typography(
     labelLarge = TextStyle(
         fontFamily = GetRideShareFontFamily(),
         fontSize = 14.sp,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Medium,
         lineHeight = 18.sp
     ),
     labelMedium = TextStyle(

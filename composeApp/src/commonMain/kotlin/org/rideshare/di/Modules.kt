@@ -14,6 +14,10 @@ import org.rideshare.authentication.data.repository.DefaultUserRepository
 import org.rideshare.authentication.domain.UserRepository
 import org.rideshare.authentication.presentation.sign_in_screen.SignInViewModel
 import org.rideshare.core.data.HttpClientFactory
+import org.rideshare.ride.data.network.KtorRemoteRideDataSource
+import org.rideshare.ride.data.network.RemoteRideDataSource
+import org.rideshare.ride.data.repository.DefaultRideRepository
+import org.rideshare.ride.domain.RideRepository
 import org.rideshare.ride.presentation.home_screen.HomeViewModel
 import org.rideshare.ride.presentation.ride_post_screen.RidePostViewModel
 
@@ -26,7 +30,10 @@ val sharedModule = module {
     }
 
     singleOf(::KtorRemoteUserDataSource).bind<RemoteUserDataSource>()
+    singleOf(::KtorRemoteRideDataSource).bind<RemoteRideDataSource>()
+
     singleOf(::DefaultUserRepository).bind<UserRepository>()
+    singleOf(::DefaultRideRepository).bind<RideRepository>()
 
     single {
         get<DatabaseFactory>()
