@@ -20,6 +20,7 @@ import org.rideshare.ride.data.repository.DefaultRideRepository
 import org.rideshare.ride.domain.RideRepository
 import org.rideshare.ride.presentation.home_screen.HomeViewModel
 import org.rideshare.ride.presentation.ride_post_screen.RidePostViewModel
+import org.rideshare.ride.presentation.rides_listing_screen.RideListViewModel
 
 expect val platformModule: Module
 
@@ -49,4 +50,5 @@ val sharedModule = module {
     viewModelOf(::SignInViewModel)
     viewModelOf(::HomeViewModel)
     viewModelOf(::RidePostViewModel)
+    viewModelOf(::RideListViewModel)
 }

@@ -29,6 +29,7 @@ import org.rideshare.core.presentation.ui.theme.Radius
 import org.rideshare.core.presentation.ui.theme.Sizing
 import org.rideshare.core.presentation.ui.theme.Spacing
 import org.rideshare.core.presentation.ui.theme.TextBlack
+import org.rideshare.ride.domain.RideData
 import rideshare.composeapp.generated.resources.Res
 import rideshare.composeapp.generated.resources.calendar
 import rideshare.composeapp.generated.resources.location
@@ -39,6 +40,7 @@ import rideshare.composeapp.generated.resources.seat
 
 @Composable
 fun RideListItem(
+    rideData: RideData,
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -73,7 +75,7 @@ fun RideListItem(
                     modifier = Modifier.size(Sizing.Size16)
                 )
                 Text(
-                    text = "Today @ 1:30 PM",
+                    text = rideData.date + " @ " + rideData.time,
                     modifier = Modifier
                         .padding(start = Spacing.Spacing8)
                         .fillMaxWidth()
@@ -95,7 +97,7 @@ fun RideListItem(
                     modifier = Modifier.size(Sizing.Size16)
                 )
                 Text(
-                    text = "Cambridge, ON",
+                    text = rideData.pickupLocation,
                     modifier = Modifier.padding(start = Spacing.Spacing8),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextBlack
@@ -108,7 +110,7 @@ fun RideListItem(
                         .height(Sizing.Size12)
                 )
                 Text(
-                    text = "Toronto, ON",
+                    text = rideData.dropOffLocation,
                     modifier = Modifier
                         .padding(start = Spacing.Spacing8)
                         .fillMaxWidth()
@@ -149,7 +151,7 @@ fun RideListItem(
                         modifier = Modifier.size(Sizing.Size16)
                     )
                     Text(
-                        text = "2",
+                        text = rideData.bags.toString(),
                         modifier = Modifier
                             .padding(horizontal = Spacing.Spacing6),
                         style = MaterialTheme.typography.bodyMedium.copy(
@@ -172,7 +174,7 @@ fun RideListItem(
                             .size(Sizing.Size16)
                     )
                     Text(
-                        text = "1",
+                        text = rideData.seats.toString(),
                         modifier = Modifier.padding(start = Spacing.Spacing6),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             fontWeight = FontWeight.SemiBold

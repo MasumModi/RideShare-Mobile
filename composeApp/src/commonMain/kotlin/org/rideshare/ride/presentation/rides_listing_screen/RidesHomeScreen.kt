@@ -10,11 +10,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.koin.compose.viewmodel.koinViewModel
 import org.rideshare.authentication.domain.UserData
 import org.rideshare.core.presentation.ui.components.appbar.RideHomeAppBar
 import org.rideshare.core.presentation.ui.components.appbar.TabLayout
@@ -22,24 +21,35 @@ import org.rideshare.core.presentation.ui.components.views.WelcomeBanner
 import org.rideshare.core.presentation.ui.theme.PrimaryBlue
 import org.rideshare.core.presentation.ui.theme.Radius
 import org.rideshare.core.presentation.ui.theme.Spacing
-import org.rideshare.ride.presentation.home_screen.HomeScreenState
+
+@Composable
+fun RidesHomeScreenRoot(
+    viewModel: RideListViewModel = koinViewModel()
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    RidesHomeScreen(
+        state = state,
+        onAction = { action ->
+            viewModel.onAction(action)
+        }
+    )
+}
 
 @Composable
 fun RidesHomeScreen(
-    state: HomeScreenState,
+    state: RideListState,
     modifier: Modifier = Modifier,
-    onAction: () -> Unit
+    onAction: (RideListAction) -> Unit
 ) {
-    var searchQuery by remember { mutableStateOf("") }
-    var selectedTabIndex by remember { mutableStateOf(0) }
     val keyboardController = LocalSoftwareKeyboardController.current
     val pagerState = rememberPagerState { 2 }
 
-    LaunchedEffect(selectedTabIndex) {
-        pagerState.animateScrollToPage(selectedTabIndex)
+    LaunchedEffect(state.selectedTabIndex) {
+        pagerState.animateScrollToPage(state.selectedTabIndex)
     }
+
     LaunchedEffect(pagerState.currentPage) {
-        selectedTabIndex = pagerState.currentPage
+        onAction(RideListAction.OnTabSelected(pagerState.currentPage))
     }
 
     Column(
@@ -56,8 +66,10 @@ fun RidesHomeScreen(
         )
 
         RideHomeAppBar(
-            query = searchQuery,
-            onQueryChanged = { searchQuery = it },
+            query = state.searchQuery,
+            onQueryChanged = {
+                onAction(RideListAction.OnSearchQueryChange(it))
+            },
             onImeSearch = {
                 keyboardController?.hide()
             },
@@ -77,16 +89,18 @@ fun RidesHomeScreen(
         ) {
             Column {
                 TabLayout(
-                    selectedTabIndex = selectedTabIndex,
-                    onTabSelected = { selectedTabIndex = it }
+                    selectedTabIndex = state.selectedTabIndex,
+                    onTabSelected = {
+                        onAction(RideListAction.OnTabSelected(it))
+                    }
                 )
                 HorizontalPager(
                     state = pagerState,
                     modifier = Modifier.fillMaxSize()
                 ) { pageIndex ->
                     when (pageIndex) {
-                        0 -> RidesListingScreen()
-                        1 -> RidesListingScreen()
+                        0 -> RidesListingScreen(state.driverRides)
+                        1 -> RidesListingScreen(state.passengerRides)
                     }
                 }
             }

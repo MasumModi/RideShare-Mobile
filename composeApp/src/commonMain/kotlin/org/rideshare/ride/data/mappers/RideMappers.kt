@@ -1,5 +1,6 @@
 package org.rideshare.ride.data.mappers
 
+import org.rideshare.ride.data.dto.GetAllRidesResponseDto
 import org.rideshare.ride.data.dto.RidePostResponseDto
 import org.rideshare.ride.domain.RideData
 
@@ -16,4 +17,21 @@ fun RidePostResponseDto.toRideData(): RideData {
         seats = data.seats,
         isFlexibleTime = data.isFlexibleTime
     )
+}
+
+fun GetAllRidesResponseDto.toRideDataList(): List<RideData> {
+    return data.map { dto ->
+        RideData(
+            postId = dto.postId,
+            userId = dto.userId,
+            isDriver = dto.isDriver,
+            date = dto.date,
+            time = dto.time,
+            pickupLocation = dto.pickupLocation,
+            dropOffLocation = dto.dropOffLocation,
+            bags = dto.bags,
+            seats = dto.seats,
+            isFlexibleTime = dto.isFlexibleTime
+        )
+    }
 }

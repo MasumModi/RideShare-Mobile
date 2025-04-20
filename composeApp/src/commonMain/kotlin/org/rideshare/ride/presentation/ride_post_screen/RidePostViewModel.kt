@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.rideshare.core.domain.onError
 import org.rideshare.core.domain.onSuccess
-import org.rideshare.ride.data.dto.RidePostRequestBodyDto
+import org.rideshare.ride.data.dto.RidePostRequestDto
 import org.rideshare.ride.domain.RideRepository
 
 class RidePostViewModel(
@@ -39,7 +39,7 @@ class RidePostViewModel(
                             seats = state.value.seats,
                             isFlexibleTime = state.value.isFlexibleTime
                         )*/
-                        RidePostRequestBodyDto(
+                        RidePostRequestDto(
                             isDriver = true,
                             pickupLocation = "Dummy City 1",
                             dropOffLocation = "Dummy City 2",
