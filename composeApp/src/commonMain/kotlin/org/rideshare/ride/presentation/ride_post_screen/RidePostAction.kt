@@ -1,7 +1,7 @@
 package org.rideshare.ride.presentation.ride_post_screen
 
 sealed interface RidePostAction {
-    data class OnIsRiderChanged(val isRider: Boolean): RidePostAction
+    data class OnIsDriverChanged(val isDriver: Boolean): RidePostAction
     data class OnPickupLocationChanged(val pickupLocation: String): RidePostAction
     data class OnDropOffLocationChanged(val dropOffLocation: String): RidePostAction
     data class OnDateChanged(val date: String): RidePostAction
