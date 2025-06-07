@@ -148,7 +148,7 @@ private fun RidePostContent(
                 CheckboxWithText(
                     checked = state.isDriver,
                     onCheckedChange = {
-                        onAction(RidePostAction.OnIsRiderChanged(it))
+                        onAction(RidePostAction.OnIsDriverChanged(it))
                     },
                     text = "I am a Driver"
                 )

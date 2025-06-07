@@ -92,10 +92,10 @@ class RidePostViewModel(
                     )
                 }
             }
-            is RidePostAction.OnIsRiderChanged -> {
+            is RidePostAction.OnIsDriverChanged -> {
                 _state.update {
                     it.copy(
-                        isDriver = action.isRider
+                        isDriver = action.isDriver
                     )
                 }
             }
