@@ -19,6 +19,7 @@ kotlin {
             jvmTarget.set(JvmTarget.JVM_11)
         }
     }
+    jvm()
     
     listOf(
         iosX64(),
@@ -81,6 +82,16 @@ kotlin {
             implementation(libs.androidx.room.runtime)
             implementation(libs.sqlite.bundled)
         }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.ktor.client.mock)
+            implementation(libs.ktor.client.core)
+            implementation(libs.ktor.client.content.negotiation)
+            implementation(libs.ktor.serialization.kotlinx.json)
+        }
+        jvmTest.dependencies {
+            implementation(libs.kotlin.test.junit)
+        }
         nativeMain.dependencies {
             implementation(libs.ktor.client.darwin)
         }
@@ -116,3 +127,4 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 }
+
