@@ -33,6 +33,9 @@ private object CommonMainDrawable0 {
   public val home_selected: DrawableResource by 
       lazy { init_home_selected() }
 
+  public val icon_onboarding_car: DrawableResource by 
+      lazy { init_icon_onboarding_car() }
+
   public val location: DrawableResource by 
       lazy { init_location() }
 
@@ -65,6 +68,7 @@ internal fun _collectCommonMainDrawable0Resources(map: MutableMap<String, Drawab
   map.put("filter", CommonMainDrawable0.filter)
   map.put("home", CommonMainDrawable0.home)
   map.put("home_selected", CommonMainDrawable0.home_selected)
+  map.put("icon_onboarding_car", CommonMainDrawable0.icon_onboarding_car)
   map.put("location", CommonMainDrawable0.location)
   map.put("location_arrow", CommonMainDrawable0.location_arrow)
   map.put("luggage", CommonMainDrawable0.luggage)
@@ -162,6 +166,18 @@ private fun init_home_selected(): DrawableResource =
     setOf(
       org.jetbrains.compose.resources.ResourceItem(setOf(),
     "composeResources/rideshare.composeapp.generated.resources/drawable/home_selected.xml", -1, -1),
+    )
+)
+
+internal val Res.drawable.icon_onboarding_car: DrawableResource
+  get() = CommonMainDrawable0.icon_onboarding_car
+
+private fun init_icon_onboarding_car(): DrawableResource =
+    org.jetbrains.compose.resources.DrawableResource(
+  "drawable:icon_onboarding_car",
+    setOf(
+      org.jetbrains.compose.resources.ResourceItem(setOf(),
+    "composeResources/rideshare.composeapp.generated.resources/drawable/icon_onboarding_car.png", -1, -1),
     )
 )
 

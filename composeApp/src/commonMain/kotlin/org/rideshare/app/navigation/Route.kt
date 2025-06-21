@@ -11,6 +11,12 @@ sealed interface Route {
     data object SignInRoute: Route
 
     @Serializable
+    data object OnBoardingGraph: Route
+
+    @Serializable
+    data object OnBoardingRoute: Route
+
+    @Serializable
     data object HomeGraph: Route
 
     @Serializable

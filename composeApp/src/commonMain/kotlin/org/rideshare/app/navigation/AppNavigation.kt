@@ -21,6 +21,7 @@ import org.koin.compose.viewmodel.koinViewModel
 import org.rideshare.authentication.domain.UserRepository
 import org.rideshare.authentication.presentation.sign_in_screen.SignInScreenRoot
 import org.rideshare.authentication.presentation.sign_in_screen.SignInViewModel
+import org.rideshare.onboarding.presentation.onboarding_home_screen.OnboardingScreen
 import org.rideshare.ride.presentation.home_screen.HomeScreenRoot
 import org.rideshare.ride.presentation.home_screen.HomeViewModel
 import org.rideshare.ride.presentation.ride_post_screen.RidePostScreenRoot
@@ -89,6 +90,16 @@ fun AppNavigation() {
                 SignInScreenRoot(
                     viewModel = viewModel
                 )
+            }
+        }
+
+        navigation<Route.OnBoardingGraph>(
+            startDestination = Route.OnBoardingRoute
+        ) {
+            composable<Route.OnBoardingRoute> {
+                OnboardingScreen {
+
+                }
             }
         }
 
