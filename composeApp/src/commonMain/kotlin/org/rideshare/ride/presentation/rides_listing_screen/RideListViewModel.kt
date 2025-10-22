@@ -35,11 +35,9 @@ class RideListViewModel(
     private val _state = MutableStateFlow(RideListState())
     val state = _state
         .onStart {
-            if (cachedPassengerRides.isEmpty() || cachedDriverRides.isEmpty()) {
-                //Load initial data
-                searchJob?.cancel()
-                searchJob = searchRides("")
-            }
+            // Always refresh data when the screen starts
+            searchJob?.cancel()
+            searchJob = searchRides("")
         }
         .stateIn(
             viewModelScope,
@@ -61,7 +59,16 @@ class RideListViewModel(
             is RideListAction.OnTabSelected -> {
                 _state.update { it.copy(selectedTabIndex = action.index) }
             }
+
+            is RideListAction.OnRefresh -> {
+                refreshRides()
+            }
         }
+    }
+
+    fun refreshRides() {
+        searchJob?.cancel()
+        searchJob = searchRides("")
     }
 
     private fun observeSearchQuery() {

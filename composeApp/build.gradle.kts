@@ -63,6 +63,8 @@ kotlin {
             implementation(libs.kmp.firebase.auth)
             implementation(libs.kmp.auth.ui.helper)
 
+
+
             //Navigation
             implementation(libs.jetbrains.compose.navigation)
             implementation(libs.kotlinx.serialization.json)
@@ -81,6 +83,8 @@ kotlin {
             //Offline Database
             implementation(libs.androidx.room.runtime)
             implementation(libs.sqlite.bundled)
+
+
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

@@ -5,6 +5,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class RidePostRequestDto(
+    @SerialName("userId") val userId: String = "",
     @SerialName("isDriver") val isDriver: Boolean,
     @SerialName("pickupLocation") val pickupLocation: String,
     @SerialName("dropOffLocation") val dropOffLocation: String,

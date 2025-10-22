@@ -6,13 +6,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.rideshare.authentication.domain.UserRepository
 import org.rideshare.core.domain.onError
 import org.rideshare.core.domain.onSuccess
+import org.rideshare.core.presentation.toUiText
 import org.rideshare.ride.data.dto.RidePostRequestDto
 import org.rideshare.ride.domain.RideRepository
 
 class RidePostViewModel(
-    private val rideRepository: RideRepository
+    private val rideRepository: RideRepository,
+    private val userRepository: UserRepository
 ): ViewModel() {
 
     private val _state = MutableStateFlow(RidePostState())
@@ -21,48 +24,7 @@ class RidePostViewModel(
     fun onAction(action: RidePostAction) {
         when (action) {
             is RidePostAction.OnRidePostClick -> {
-                viewModelScope.launch {
-                    _state.update {
-                        it.copy(
-                            isLoading = true
-                        )
-                    }
-                    rideRepository.ridePost(
-                        //Actual Request Body
-                        /*RidePostRequestBodyDto(
-                            isDriver = state.value.isDriver,
-                            pickupLocation = state.value.pickupLocation,
-                            dropOffLocation = state.value.dropOffLocation,
-                            date = state.value.date,
-                            time = state.value.time,
-                            bags = state.value.bags,
-                            seats = state.value.seats,
-                            isFlexibleTime = state.value.isFlexibleTime
-                        )*/
-                        RidePostRequestDto(
-                            isDriver = true,
-                            pickupLocation = "Dummy City 1",
-                            dropOffLocation = "Dummy City 2",
-                            date = "2025-03-09",
-                            time = "05:56 PM",
-                            bags = 1,
-                            seats = 2,
-                            isFlexibleTime = true
-                        )
-                    ).onSuccess { rideData ->
-                        _state.update {
-                            it.copy(
-                                isLoading = false
-                            )
-                        }
-                    }.onError {
-                        _state.update {
-                            it.copy(
-                                isLoading = false
-                            )
-                        }
-                    }
-                }
+                postRide()
             }
             is RidePostAction.OnBagsChanged -> {
                 _state.update {
@@ -123,6 +85,53 @@ class RidePostViewModel(
 
             is RidePostAction.OnBackClick -> {
 
+            }
+        }
+    }
+
+    private fun postRide() {
+        viewModelScope.launch {
+            _state.update {
+                it.copy(
+                    isLoading = true,
+                    errorMessage = null
+                )
+            }
+
+            // Get current user ID
+            val user = userRepository.getOfflineUser()
+            val userId = user?.apiUserId ?: "anonymous_user"
+
+            val currentState = _state.value
+            
+            rideRepository.ridePost(
+                RidePostRequestDto(
+                    userId = userId,
+                    isDriver = currentState.isDriver,
+                    pickupLocation = currentState.pickupLocation.ifBlank { "Default Pickup" },
+                    dropOffLocation = currentState.dropOffLocation.ifBlank { "Default Destination" },
+                    date = currentState.date.ifBlank { "2024-10-23" },
+                    time = currentState.time.ifBlank { "12:00 PM" },
+                    bags = currentState.bags.toIntOrNull() ?: 1,
+                    seats = currentState.seats.toIntOrNull() ?: 1,
+                    isFlexibleTime = currentState.isFlexibleTime
+                )
+            ).onSuccess { rideData ->
+                _state.update {
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = null
+                    )
+                }
+                println("Ride posted successfully: ${rideData.postId}")
+            }.onError { error ->
+                _state.update {
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = error.toUiText()
+                    )
+                }
+                println("Error posting ride: $error")
             }
         }
     }

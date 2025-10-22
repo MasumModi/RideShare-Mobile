@@ -52,6 +52,11 @@ fun RidesHomeScreen(
         onAction(RideListAction.OnTabSelected(pagerState.currentPage))
     }
 
+    // Refresh data when screen becomes visible
+    LaunchedEffect(Unit) {
+        onAction(RideListAction.OnRefresh)
+    }
+
     Column(
         modifier = modifier
     ) {
@@ -99,8 +104,16 @@ fun RidesHomeScreen(
                     modifier = Modifier.fillMaxSize()
                 ) { pageIndex ->
                     when (pageIndex) {
-                        0 -> RidesListingScreen(state.driverRides)
-                        1 -> RidesListingScreen(state.passengerRides)
+                        0 -> RidesListingScreen(
+                            ridesList = state.driverRides,
+                            isLoading = state.isLoading,
+                            onRefresh = { onAction(RideListAction.OnRefresh) }
+                        )
+                        1 -> RidesListingScreen(
+                            ridesList = state.passengerRides,
+                            isLoading = state.isLoading,
+                            onRefresh = { onAction(RideListAction.OnRefresh) }
+                        )
                     }
                 }
             }
