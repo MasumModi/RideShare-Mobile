@@ -12,4 +12,10 @@ sealed interface RidePostAction {
 
     data object OnRidePostClick: RidePostAction
     data object OnBackClick: RidePostAction
+    
+    // Date/Time picker actions
+    data object OnDateFieldClick: RidePostAction
+    data object OnTimeFieldClick: RidePostAction
+    data object OnDatePickerDismiss: RidePostAction
+    data object OnTimePickerDismiss: RidePostAction
 }

@@ -24,26 +24,32 @@ class RidePostViewModel(
     fun onAction(action: RidePostAction) {
         when (action) {
             is RidePostAction.OnRidePostClick -> {
-                postRide()
+                if (validateForm()) {
+                    postRide()
+                }
             }
             is RidePostAction.OnBagsChanged -> {
                 _state.update {
                     it.copy(
-                        bags = action.bags
+                        bags = action.bags,
+                        bagsError = null
                     )
                 }
             }
             is RidePostAction.OnDateChanged -> {
                 _state.update {
                     it.copy(
-                        date = action.date
+                        date = action.date,
+                        dateError = null,
+                        showDatePicker = false
                     )
                 }
             }
             is RidePostAction.OnDropOffLocationChanged -> {
                 _state.update {
                     it.copy(
-                        dropOffLocation = action.dropOffLocation
+                        dropOffLocation = action.dropOffLocation,
+                        dropOffLocationError = null
                     )
                 }
             }
@@ -64,27 +70,55 @@ class RidePostViewModel(
             is RidePostAction.OnPickupLocationChanged -> {
                 _state.update {
                     it.copy(
-                        pickupLocation = action.pickupLocation
+                        pickupLocation = action.pickupLocation,
+                        pickupLocationError = null
                     )
                 }
             }
             is RidePostAction.OnSeatsChanged -> {
                 _state.update {
                     it.copy(
-                        seats = action.seatsNeeded
+                        seats = action.seatsNeeded,
+                        seatsError = null
                     )
                 }
             }
             is RidePostAction.OnTimeChanged -> {
                 _state.update {
                     it.copy(
-                        time = action.time
+                        time = action.time,
+                        timeError = null,
+                        showTimePicker = false
                     )
                 }
             }
 
             is RidePostAction.OnBackClick -> {
 
+            }
+            
+            is RidePostAction.OnDateFieldClick -> {
+                _state.update {
+                    it.copy(showDatePicker = true)
+                }
+            }
+            
+            is RidePostAction.OnTimeFieldClick -> {
+                _state.update {
+                    it.copy(showTimePicker = true)
+                }
+            }
+            
+            is RidePostAction.OnDatePickerDismiss -> {
+                _state.update {
+                    it.copy(showDatePicker = false)
+                }
+            }
+            
+            is RidePostAction.OnTimePickerDismiss -> {
+                _state.update {
+                    it.copy(showTimePicker = false)
+                }
             }
         }
     }
@@ -108,19 +142,20 @@ class RidePostViewModel(
                 RidePostRequestDto(
                     userId = userId,
                     isDriver = currentState.isDriver,
-                    pickupLocation = currentState.pickupLocation.ifBlank { "Default Pickup" },
-                    dropOffLocation = currentState.dropOffLocation.ifBlank { "Default Destination" },
-                    date = currentState.date.ifBlank { "2024-10-23" },
-                    time = currentState.time.ifBlank { "12:00 PM" },
-                    bags = currentState.bags.toIntOrNull() ?: 1,
-                    seats = currentState.seats.toIntOrNull() ?: 1,
+                    pickupLocation = currentState.pickupLocation,
+                    dropOffLocation = currentState.dropOffLocation,
+                    date = currentState.date,
+                    time = currentState.time,
+                    bags = currentState.bags.toInt(),
+                    seats = currentState.seats.toInt(),
                     isFlexibleTime = currentState.isFlexibleTime
                 )
             ).onSuccess { rideData ->
                 _state.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = null
+                        errorMessage = null,
+                        isRidePostedSuccessfully = true
                     )
                 }
                 println("Ride posted successfully: ${rideData.postId}")
@@ -134,5 +169,59 @@ class RidePostViewModel(
                 println("Error posting ride: $error")
             }
         }
+    }
+
+    fun resetNavigationState() {
+        _state.update {
+            it.copy(isRidePostedSuccessfully = false)
+        }
+    }
+
+    private fun validateForm(): Boolean {
+        val currentState = _state.value
+        var isValid = true
+        
+        val pickupError = if (currentState.pickupLocation.isBlank()) {
+            isValid = false
+            "Pickup location is required"
+        } else null
+        
+        val dropOffError = if (currentState.dropOffLocation.isBlank()) {
+            isValid = false
+            "Drop-off location is required"
+        } else null
+        
+        val dateError = if (currentState.date.isBlank()) {
+            isValid = false
+            "Date is required"
+        } else null
+        
+        val timeError = if (currentState.time.isBlank()) {
+            isValid = false
+            "Time is required"
+        } else null
+        
+        val bagsError = if (currentState.bags.isBlank() || currentState.bags.toIntOrNull() == null || currentState.bags.toInt() < 0) {
+            isValid = false
+            "Valid number of bags is required"
+        } else null
+        
+        val seatsError = if (currentState.seats.isBlank() || currentState.seats.toIntOrNull() == null || currentState.seats.toInt() <= 0) {
+            isValid = false
+            "Valid number of seats is required"
+        } else null
+        
+        _state.update {
+            it.copy(
+                pickupLocationError = pickupError,
+                dropOffLocationError = dropOffError,
+                dateError = dateError,
+                timeError = timeError,
+                bagsError = bagsError,
+                seatsError = seatsError
+            )
+        }
+        
+        return isValid
     }
 }
